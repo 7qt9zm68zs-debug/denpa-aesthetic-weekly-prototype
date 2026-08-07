@@ -1,0 +1,87 @@
+.formal-cover {
+  min-height: 92vh;
+  display: grid;
+  grid-template-columns: minmax(18rem, 0.8fr) minmax(0, 1.8fr);
+  gap: 1.5rem 5vw;
+  padding: clamp(1.25rem, 4vw, 4rem);
+  background: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+}
+.formal-cover-copy { align-self: end; position: relative; z-index: 1; }
+.formal-kicker { margin: 0; font: 600 0.75rem/1.2 ui-monospace, monospace; }
+.formal-cover h1 { margin: 3rem 0 0; max-width: 8ch; font-size: clamp(3.5rem, 7vw, 8rem); line-height: 0.86; letter-spacing: 0; overflow-wrap: anywhere; }
+.formal-cover-intro { max-width: 34rem; margin: 1.5rem 0 0; font: 1rem/1.75 Georgia, "Noto Serif SC", serif; }
+.formal-cover-images { grid-column: 2; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(9rem, 0.45fr); gap: 1rem; align-content: center; }
+.formal-cover-figure { margin: 0; align-self: end; }
+.formal-cover-hero { grid-row: span 2; }
+.formal-cover-figure img { display: block; width: 100%; max-height: 82vh; object-fit: contain; }
+.formal-cover figcaption,
+.formal-sequence figcaption { margin-top: 0.6rem; font: 0.72rem/1.45 ui-monospace, monospace; }
+
+.formal-sequence { min-height: 72vh; padding: clamp(2.5rem, 7vw, 7rem) clamp(1.25rem, 4vw, 4rem); overflow: hidden; }
+.formal-sequence:nth-of-type(even) { background: var(--ink); color: var(--paper); }
+.formal-sequence h2 { margin: 0 0 2.5rem; font: 600 0.82rem/1 ui-monospace, monospace; }
+
+.formal-mosaic { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(0.9rem, 2vw, 2rem); align-items: start; }
+.formal-figure { margin: 0; grid-column: span 5; }
+.formal-figure-1 { grid-column: 1 / span 7; }
+.formal-figure-2 { grid-column: 8 / span 5; margin-top: clamp(4rem, 12vw, 11rem); }
+.formal-figure-3 { grid-column: 2 / span 4; }
+.formal-figure-4 { grid-column: 6 / span 7; margin-top: clamp(1rem, 5vw, 5rem); }
+.formal-figure img { display: block; width: 100%; max-height: 82vh; object-fit: contain; }
+
+.formal-strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(20rem, 42vw); gap: clamp(0.75rem, 1.5vw, 1.5rem); overflow-x: auto; padding-bottom: 1.25rem; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.formal-strip-frame { margin: 0; scroll-snap-align: start; transform: translateY(calc((var(--frame-index) % 2) * 3rem)); }
+.formal-strip-frame img { display: block; width: 100%; height: min(68vh, 44rem); object-fit: contain; }
+
+.formal-comparison { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(1rem, 4vw, 5rem); align-items: center; }
+.formal-comparison-figure { margin: 0; }
+.formal-comparison-figure:nth-child(n + 3) { grid-column: 2; max-width: 70%; justify-self: end; }
+.formal-comparison-lead { grid-row: span 2; }
+.formal-comparison img { display: block; width: 100%; max-height: 82vh; object-fit: contain; }
+
+.composition-spatial { padding-inline: 0; }
+.composition-spatial h2 { padding-inline: clamp(1.25rem, 4vw, 4rem); }
+.composition-spatial .formal-mosaic { min-height: 88vh; position: relative; display: block; }
+.composition-spatial .formal-figure { position: absolute; width: min(52vw, 54rem); }
+.composition-spatial .formal-figure-1 { left: 4vw; top: 0; }
+.composition-spatial .formal-figure-2 { right: 4vw; top: 18vh; }
+.composition-spatial .formal-figure-3 { left: 22vw; top: 48vh; width: min(34vw, 36rem); }
+.composition-spatial .formal-figure-4 { right: 12vw; top: 66vh; width: min(26vw, 28rem); }
+.composition-closing { min-height: 58vh; display: grid; align-content: end; }
+.composition-closing .formal-mosaic { align-items: end; }
+
+.density-high .formal-mosaic,
+.density-peak .formal-mosaic { gap: clamp(0.45rem, 1vw, 1rem); }
+.scale-full-bleed { padding-inline: 0; }
+.scale-full-bleed h2 { padding-inline: clamp(1.25rem, 4vw, 4rem); }
+.scale-full-bleed .formal-figure-1 { grid-column: 1 / -1; }
+.formal-colophon { padding: 2rem clamp(1.25rem, 4vw, 4rem); border-top: 1px solid currentColor; }
+
+@media (max-width: 640px) {
+  .formal-cover { min-height: auto; display: flex; flex-direction: column; padding-bottom: 2.5rem; }
+  .formal-cover-copy { order: 1; }
+  .formal-cover-images { order: 2; display: flex; flex-direction: column; }
+  .formal-cover h1 { margin: 3rem 0 1.5rem; font-size: clamp(3.2rem, 17vw, 5.8rem); }
+  .formal-cover-figure:nth-child(2) { width: 62%; align-self: flex-end; }
+  .formal-sequence { min-height: auto; padding-block: 3.5rem; }
+  .formal-mosaic,
+  .formal-comparison { display: flex; flex-direction: column; gap: 2.5rem; }
+  .formal-figure,
+  .formal-figure-1,
+  .formal-figure-2,
+  .formal-figure-3,
+  .formal-figure-4,
+  .formal-comparison-figure,
+  .formal-comparison-figure:nth-child(n + 3) { width: auto; max-width: none; margin: 0; }
+  .formal-mosaic .formal-figure:nth-child(2n) { width: 76%; align-self: flex-end; }
+  .formal-mosaic .formal-figure:nth-child(3n) { width: 84%; align-self: flex-start; }
+  .formal-strip { grid-auto-columns: 82vw; margin-inline: calc(clamp(1.25rem, 4vw, 4rem) * -1); padding-inline: clamp(1.25rem, 4vw, 4rem); }
+  .formal-strip-frame { transform: none; }
+  .formal-strip-frame img { height: auto; max-height: 68vh; }
+  .composition-spatial { padding-inline: clamp(1.25rem, 4vw, 4rem); }
+  .composition-spatial h2 { padding-inline: 0; }
+  .composition-spatial .formal-mosaic { min-height: auto; display: flex; }
+  .composition-spatial .formal-figure { position: static; width: auto; }
+}

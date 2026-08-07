@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://denpa.local/schemas/research-route-plan.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "issueNumber", "routePlanVersion", "routeCooldownIssues", "routes"],
+  "properties": {
+    "version": { "const": 1 }, "issueNumber": { "type": "string" }, "routePlanVersion": { "const": "seeded-independent-routes-v1" }, "routeCooldownIssues": { "const": 4 },
+    "routes": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "object", "required": ["routeId", "routeKind", "domainOrder", "sourceClass", "entryStrategy", "queryStructure", "hopStrategy", "candidateOrderSalt", "maxHops", "fingerprint", "rerollCount"], "properties": { "routeId": { "enum": ["route-a", "route-b", "route-c"] }, "routeKind": { "enum": ["work-institution", "formal-mechanism", "cross-medium"] }, "domainOrder": { "type": "array", "minItems": 4, "items": { "type": "string" } }, "sourceClass": { "type": "string" }, "entryStrategy": { "type": "string" }, "queryStructure": { "type": "string" }, "hopStrategy": { "type": "string" }, "candidateOrderSalt": { "type": "string" }, "maxHops": { "type": "integer", "minimum": 3, "maximum": 5 }, "fingerprint": { "type": "string", "pattern": "^[a-f0-9]{64}$" }, "rerollCount": { "type": "integer", "minimum": 0 } } } }
+  }
+}

@@ -1,0 +1,7 @@
+---
+import IssueLayout from "../layouts/IssueLayout.astro";
+import Publication from "../components/Publication.astro";
+import { loadIssue } from "../lib/loadIssue";
+const { issue, artDirection, sources, assetManifest, layoutPlan, visibleCopy } = await loadIssue();
+---
+<IssueLayout issue={issue} artDirection={artDirection}><Publication issue={issue} artDirection={artDirection} sources={sources} assetManifest={assetManifest} layoutPlan={layoutPlan} visibleCopy={visibleCopy} /></IssueLayout>

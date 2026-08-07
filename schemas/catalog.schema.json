@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://denpa.local/schemas/catalog.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "publicationTitle", "issues"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "publicationTitle": { "const": "Denpa的审美周刊" },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["issueNumber", "theme", "slug", "date", "cases", "authors", "sources", "palette", "displayTypeface", "rotatingField", "expandedVisualCulture", "publicationMode", "qa", "preview", "normalizedThemeId", "themeAliases", "works", "assetHashes", "imagePerceptualHashes"],
+        "properties": {
+          "issueNumber": { "type": "string" },
+          "theme": { "type": "string" },
+          "slug": { "type": "string" },
+          "date": { "type": "string", "format": "date" },
+          "cases": { "type": "array" },
+          "authors": { "type": "array" },
+          "sources": { "type": "array" },
+          "palette": { "type": "object" },
+          "displayTypeface": { "type": "string" },
+          "rotatingField": { "type": "string" },
+          "expandedVisualCulture": { "type": "string" },
+          "publicationMode": { "type": "string" },
+          "qa": { "type": "string" },
+          "preview": { "type": "string" },
+          "normalizedThemeId": { "type": "string", "minLength": 3 },
+          "themeAliases": { "type": "array", "items": { "type": "string" } },
+          "works": { "type": "array" },
+          "assetHashes": { "type": "array", "items": { "type": "string", "minLength": 16 } },
+          "imagePerceptualHashes": { "type": "array", "items": { "type": "string", "minLength": 8 } }
+        }
+      }
+    }
+  }
+}

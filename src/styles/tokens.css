@@ -1,0 +1,21 @@
+:root{
+  --ink:#11231d;
+  --paper:#b9f0d1;
+  --line:color-mix(in srgb,var(--ink) 32%,var(--paper));
+  --muted:color-mix(in srgb,var(--ink) 67%,var(--paper));
+  --pad:clamp(20px,4.4vw,72px);
+  --measure:42rem;
+  --meta:12px;
+  --body:17px;
+}
+::selection{background:var(--ink);color:var(--paper)}
+html{background:var(--paper);color:var(--ink)}
+body{font-family:"Segoe UI","Noto Sans SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);font-size:var(--body);line-height:1.72;letter-spacing:0}
+.section-full{min-height:100svh}
+.spread{padding:clamp(80px,12vw,180px) var(--pad)}
+.section-kicker,.case-index,small{font-family:Consolas,"SFMono-Regular",monospace;font-size:var(--meta);line-height:1.4;text-transform:uppercase;letter-spacing:0}
+h1,h2,h3,.cover-title,.type-variations{font-family:Impact,"Arial Black","Microsoft YaHei",sans-serif;font-weight:900;letter-spacing:0;line-height:.9}
+h2{font-size:72px;max-width:12ch}
+h3{font-size:48px}
+p{max-width:var(--measure)}
+aside{border-left:1px solid currentColor;padding-left:18px;margin-top:28px;font-size:14px}

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://denpa.local/schemas/visible-copy.schema.json",
+  "type": "object", "additionalProperties": false,
+  "required": ["issueNumber", "nodes"],
+  "properties": {
+    "issueNumber": { "type": "string" },
+    "nodes": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["copyId", "kind", "text", "sourceType", "unchanged"], "properties": { "copyId": { "type": "string" }, "workId": { "type": "string" }, "kind": { "enum": ["title", "metadata", "excerpt", "translation", "fact", "interface"] }, "text": { "type": "string", "minLength": 1 }, "sourceType": { "enum": ["user-authored", "user-approved", "source-excerpt", "translation", "fact", "interface"] }, "sourceId": { "type": "string" }, "sourceRange": { "type": "string" }, "unchanged": { "type": "boolean" }, "authoredAt": { "type": "string", "format": "date-time" }, "approvedAt": { "type": "string", "format": "date-time" } } } }
+  }
+}

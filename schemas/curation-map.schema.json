@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://denpa.local/schemas/curation-map.schema.json",
+  "type": "object", "additionalProperties": false,
+  "required": ["issueNumber", "relations", "roles", "sequence"],
+  "properties": {
+    "issueNumber": { "type": "string" },
+    "relations": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["id", "fromWorkId", "toWorkId", "fromAssetIds", "toAssetIds", "dimensions", "fromEvidence", "toEvidence", "editorialFunction"], "properties": { "id": { "type": "string" }, "fromWorkId": { "type": "string" }, "toWorkId": { "type": "string" }, "fromAssetIds": { "type": "array", "items": { "type": "string" } }, "toAssetIds": { "type": "array", "items": { "type": "string" } }, "dimensions": { "type": "array", "minItems": 1, "items": { "type": "string" } }, "fromEvidence": { "type": "string", "minLength": 8 }, "toEvidence": { "type": "string", "minLength": 8 }, "editorialFunction": { "type": "string", "minLength": 8 } } } },
+    "roles": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["assetId", "workId", "role", "relationIds"], "properties": { "assetId": { "type": "string" }, "workId": { "type": "string" }, "role": { "enum": ["hero", "anchor", "dialogue", "bridge", "detail", "rhythm", "pause", "ending"] }, "relationIds": { "type": "array", "items": { "type": "string" } }, "order": { "type": "integer", "minimum": 1 } } } },
+    "sequence": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["order", "assetId", "workId", "event", "relationIds"], "properties": { "order": { "type": "integer", "minimum": 1 }, "assetId": { "type": "string" }, "workId": { "type": "string" }, "event": { "enum": ["entry", "establish", "expand", "accelerate", "pause", "turn", "peak", "close"] }, "relationIds": { "type": "array", "items": { "type": "string" } } } } }
+  }
+}

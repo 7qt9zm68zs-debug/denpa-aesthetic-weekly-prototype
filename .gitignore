@@ -1,0 +1,15 @@
+node_modules/
+.npm-cache/
+.playwright-browsers/
+.build-issue/
+outputs/
+dist/
+.astro/
+playwright-report/
+test-results/
+public/generated/*
+!public/generated/.gitkeep
+public/styles.css
+*.log
+.env*
+source-cache/

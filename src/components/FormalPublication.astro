@@ -1,0 +1,81 @@
+---
+const { issue, artDirection, assetManifest, layoutPlan, visibleCopy } = Astro.props;
+const assetById = new Map(assetManifest.assets.map((asset) => [asset.id, asset]));
+const plannedSegments = layoutPlan.readingOrder.map((id) => layoutPlan.segments.find((segment) => segment.id === id)).filter(Boolean);
+const fallbackSegment = { id: "system-cover", duty: "COVER", assetIds: assetManifest.assets.slice(0, 1).map((asset) => asset.id), density: "normal", scale: "large" };
+const orderedSegments = plannedSegments.length ? plannedSegments : [fallbackSegment];
+const firstSegment = orderedSegments[0];
+const remainingSegments = orderedSegments.slice(1);
+const assetsFor = (segment) => (segment?.assetIds ?? []).map((id) => assetById.get(id)).filter(Boolean);
+const imagePath = (asset) => (asset.webPath || asset.localPath).replace("assets/", "/generated/assets/");
+const caption = (asset) => `${asset.creator} / ${asset.workTitle} / ${asset.year}`;
+const createdDate = String(issue.createdAt).slice(0, 10);
+const compositionFor = (segment) => {
+  const value = `${segment.layoutType ?? ""} ${segment.desktopLayout ?? ""} ${segment.duty ?? ""}`.toLowerCase();
+  if (/sequence|film|strip/.test(value)) return "sequence";
+  if (/split|comparison|dialogue|cross-media/.test(value)) return "comparison";
+  if (/spatial|interactive|technology/.test(value)) return "spatial";
+  if (/closing|colophon/.test(value)) return "closing";
+  return "mosaic";
+};
+const copyById = new Map((visibleCopy?.nodes ?? []).map((node) => [node.copyId, node]));
+const copyText = (id, fallback = "") => copyById.get(id)?.text ?? fallback;
+---
+<header class="formal-cover" data-segment-id={firstSegment.id} data-density={firstSegment.density} data-composition="cover" data-reveal>
+  <div class="formal-cover-copy">
+    <p class="formal-kicker" data-copy-id="issue-number">ISSUE {issue.issueNumber}</p>
+    <h1 data-copy-id="issue-theme" data-title-treatment={artDirection.titleTreatment}>{issue.theme}</h1>
+    <p class="formal-cover-intro" data-copy-id="issue-proposition">{copyText("issue-proposition", issue.proposition)}</p>
+  </div>
+  <div class="formal-cover-images">
+    {assetsFor(firstSegment).map((asset, index) => (
+      <figure class:list={["formal-cover-figure", index === 0 && "formal-cover-hero"]} data-asset-id={asset.id}>
+        <img src={imagePath(asset)} alt={asset.alt} loading="eager" />
+        <figcaption data-copy-id={`asset-${asset.id}-caption`}>{caption(asset)}</figcaption>
+      </figure>
+    ))}
+  </div>
+</header>
+
+{remainingSegments.map((segment, segmentIndex) => {
+  const assets = assetsFor(segment);
+  const composition = compositionFor(segment);
+  return (
+    <section class:list={["formal-sequence", `density-${segment.density ?? "normal"}`, `composition-${composition}`, `scale-${segment.scale ?? segment.displayScale ?? "medium"}`]} id={segment.id} data-segment-id={segment.id} data-density={segment.density} data-composition={composition} data-reveal>
+      <h2 data-copy-id={`section-${segmentIndex + 2}-title`}>{String(segmentIndex + 2).padStart(2, "0")}</h2>
+      { (segment.bodyCopyIds ?? []).map((copyId) => <p class:list={["formal-body-copy", `copy-kind-${copyById.get(copyId)?.kind ?? "fact"} `]} data-copy-id={copyId}>{copyText(copyId)}</p>) }
+      {composition === "sequence" ? (
+        <div class="formal-strip">
+          {assets.map((asset, assetIndex) => (
+            <figure class="formal-strip-frame" style={`--frame-index:${assetIndex}`} data-asset-id={asset.id}>
+              <img src={imagePath(asset)} alt={asset.alt} loading="lazy" />
+              <figcaption data-copy-id={`asset-${asset.id}-caption-${segment.id}`}>{caption(asset)}</figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : composition === "comparison" ? (
+        <div class="formal-comparison">
+          {assets.map((asset, assetIndex) => (
+            <figure class:list={["formal-comparison-figure", assetIndex === 0 && "formal-comparison-lead"]} data-asset-id={asset.id}>
+              <img src={imagePath(asset)} alt={asset.alt} loading="lazy" />
+              <figcaption data-copy-id={`asset-${asset.id}-caption-${segment.id}`}>{caption(asset)}</figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <div class="formal-mosaic">
+          {assets.map((asset, assetIndex) => (
+            <figure class:list={["formal-figure", `formal-figure-${(assetIndex % 4) + 1}`]} data-asset-id={asset.id}>
+              <img src={imagePath(asset)} alt={asset.alt} loading="lazy" />
+              <figcaption data-copy-id={`asset-${asset.id}-caption-${segment.id}`}>{caption(asset)}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+})}
+
+<footer class="formal-colophon" data-design-package-id={artDirection.designPackageId}>
+  <p data-copy-id="publication-facts">{issue.title} / {issue.issueNumber} / {createdDate}</p>
+</footer>

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object", "additionalProperties": false,
+  "required": ["issueNumber", "options"],
+  "properties": {
+    "issueNumber": { "type": "string" },
+    "options": { "type": "array", "minItems": 3, "maxItems": 3, "items": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "spatialLogic", "scaleLogic", "textImageLogic", "scrollRhythm", "mobileReordering", "sampleTypes", "realAssetIds", "desktopSample", "mobileSample", "score", "decision"],
+      "properties": {
+        "id": { "type": "string" }, "sourceReferenceId": { "type": "string" }, "sourceNote": { "type": "string" }, "referenceScreenshots": { "type": "array", "minItems": 3, "items": { "type": "string" } }, "mechanismBreakdown": { "type": "array", "minItems": 3, "items": { "type": "string", "minLength": 20 } }, "referenceUrls": { "type": "array", "items": { "type": "string" } }, "spatialLogic": { "type": "string", "minLength": 15 }, "scaleLogic": { "type": "string", "minLength": 15 }, "textImageLogic": { "type": "string", "minLength": 15 }, "scrollRhythm": { "type": "string", "minLength": 15 }, "mobileReordering": { "type": "string", "minLength": 15 },
+        "sampleTypes": { "type": "array", "minItems": 5, "uniqueItems": true, "items": { "enum": ["entry", "dense", "dialogue", "excerpt", "mobile"] } },
+        "realAssetIds": { "type": "array", "minItems": 4, "items": { "type": "string" } }, "desktopSample": { "type": "string" }, "mobileSample": { "type": "string" },
+        "score": { "type": "integer", "minimum": 0, "maximum": 100 }, "hierarchyScore": { "type": "integer", "minimum": 0, "maximum": 5 }, "sequenceScore": { "type": "integer", "minimum": 0, "maximum": 5 }, "relationScore": { "type": "integer", "minimum": 0, "maximum": 5 }, "decision": { "enum": ["pass", "revise", "reject"] }
+      }
+    }}
+  }
+}

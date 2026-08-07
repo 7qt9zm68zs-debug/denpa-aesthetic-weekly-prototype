@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://denpa.local/schemas/layout-plan.schema.json",
+  "type": "object", "additionalProperties": false,
+  "required": ["issueNumber", "readingOrder", "segments"],
+  "properties": {
+    "issueNumber": { "type": "string" },
+    "readingOrder": { "type": "array", "minItems": 5, "maxItems": 9, "items": { "type": "string" } },
+    "segments": { "type": "array", "minItems": 5, "maxItems": 9, "items": { "type": "object", "additionalProperties": false, "required": ["id", "duty", "purpose", "assetIds", "workIds", "relationIds", "desktopLayout", "mobileLayout", "scale", "crop", "sourceIds", "whitespacePurpose"], "properties": { "id": { "type": "string" }, "duty": { "enum": ["COVER", "OPENING", "VISUAL SEQUENCE", "CLOSING", "COLOPHON", "SPATIAL STUDY", "PUBLICATION STUDY", "FILM SEQUENCE", "CROSS-MEDIA", "CREATIVE TECHNOLOGY LAB", "TYPE STUDY", "MATERIAL STUDY"] }, "purpose": { "type": "string", "minLength": 8 }, "assetIds": { "type": "array", "items": { "type": "string" } }, "workIds": { "type": "array", "items": { "type": "string" } }, "relationIds": { "type": "array", "items": { "type": "string" } }, "desktopLayout": { "type": "string", "minLength": 5 }, "mobileLayout": { "type": "string", "minLength": 5 }, "layoutRole": { "type": "string", "minLength": 3 }, "layoutSignature": { "type": "string", "minLength": 5 }, "bodyCopyIds": { "type": "array", "items": { "type": "string" } }, "densityBudget": { "type": "string", "minLength": 3 }, "scale": { "type": "string" }, "crop": { "type": "string" }, "sourceIds": { "type": "array", "items": { "type": "string" } }, "whitespacePurpose": { "type": "string", "minLength": 5 } } } }
+  }
+}

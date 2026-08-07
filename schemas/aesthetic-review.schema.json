@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://denpa.local/schemas/aesthetic-review.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["issueNumber", "evaluationProfile", "targetId", "targetType", "hardChecks", "visualEvidence", "rounds", "scores", "intentionalDeviations"],
+  "properties": {
+    "issueNumber": { "type": "string", "pattern": "^[0-9]{3}$" },
+    "evaluationProfile": { "const": "page-design" },
+    "targetId": { "type": "string" },
+    "targetType": { "const": "page" },
+    "hardChecks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assetsComplete", "sourcesComplete", "renderIntegrity", "contrast", "notColorOnly", "assetDomReconciled", "whitespaceDocumented", "readerFacingClean", "notGenericSaas", "noRepeatedCardMonoculture", "decorationThemeBound", "firstViewportExpressesTheme", "titleExpressesTheme", "referenceMechanismsTraceable", "notReferenceReskin", "prototypesStructurallyDistinct", "mobileRecomposed", "secondRoundChanged"],
+      "properties": {
+        "assetsComplete": { "const": true }, "sourcesComplete": { "const": true }, "renderIntegrity": { "const": true },
+        "contrast": { "const": true }, "notColorOnly": { "const": true }, "assetDomReconciled": { "const": true },
+        "whitespaceDocumented": { "const": true }, "readerFacingClean": { "const": true },
+        "notGenericSaas": { "const": true }, "noRepeatedCardMonoculture": { "const": true },
+        "decorationThemeBound": { "const": true }, "firstViewportExpressesTheme": { "const": true },
+        "titleExpressesTheme": { "const": true }, "referenceMechanismsTraceable": { "const": true },
+        "notReferenceReskin": { "const": true }, "prototypesStructurallyDistinct": { "const": true },
+        "mobileRecomposed": { "const": true }, "secondRoundChanged": { "const": true }
+      }
+    },
+    "visualEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["notGenericSaas", "noRepeatedCardMonoculture", "decorationThemeBound", "firstViewportExpressesTheme", "titleExpressesTheme", "referenceMechanismsTraceable", "notReferenceReskin", "prototypesStructurallyDistinct", "mobileRecomposed", "secondRoundChanged"],
+      "properties": {
+        "notGenericSaas": { "$ref": "#/$defs/evidence" },
+        "noRepeatedCardMonoculture": { "$ref": "#/$defs/evidence" },
+        "decorationThemeBound": { "$ref": "#/$defs/evidence" },
+        "firstViewportExpressesTheme": { "$ref": "#/$defs/evidence" },
+        "titleExpressesTheme": { "$ref": "#/$defs/evidence" },
+        "referenceMechanismsTraceable": { "$ref": "#/$defs/evidence" },
+        "notReferenceReskin": { "$ref": "#/$defs/evidence" },
+        "prototypesStructurallyDistinct": { "$ref": "#/$defs/evidence" },
+        "mobileRecomposed": { "$ref": "#/$defs/evidence" },
+        "secondRoundChanged": { "$ref": "#/$defs/evidence" }
+      }
+    },
+    "rounds": {
+      "type": "array", "minItems": 2,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["round", "desktopScreenshot", "mobileScreenshot", "observations", "changes", "implementedProblemIds"],
+        "properties": {
+          "round": { "type": "integer", "minimum": 1 },
+          "desktopScreenshot": { "type": "string" }, "mobileScreenshot": { "type": "string" },
+          "observations": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 8 } },
+          "changes": { "type": "array", "items": { "type": "string", "minLength": 8 } },
+          "implementedProblemIds": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } }
+        }
+      }
+    },
+    "scores": {
+      "type": "object", "additionalProperties": false,
+      "required": ["materialTheme", "composition", "color", "hierarchyTypography", "densityRhythm", "materialRelations", "referenceDerivation"],
+      "properties": {
+        "materialTheme": { "type": "integer", "minimum": 0, "maximum": 15 },
+        "composition": { "type": "integer", "minimum": 0, "maximum": 15 },
+        "color": {
+          "type": "object", "additionalProperties": false,
+          "required": ["lightnessHierarchy", "hueRelations", "chromaTemperature", "issueSequence", "sourceFidelity"],
+          "properties": {
+            "lightnessHierarchy": { "type": "integer", "minimum": 0, "maximum": 4 }, "hueRelations": { "type": "integer", "minimum": 0, "maximum": 4 },
+            "chromaTemperature": { "type": "integer", "minimum": 0, "maximum": 4 }, "issueSequence": { "type": "integer", "minimum": 0, "maximum": 4 },
+            "sourceFidelity": { "type": "integer", "minimum": 0, "maximum": 4 }
+          }
+        },
+        "hierarchyTypography": { "type": "integer", "minimum": 0, "maximum": 15 },
+        "densityRhythm": { "type": "integer", "minimum": 0, "maximum": 15 },
+        "materialRelations": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "referenceDerivation": { "type": "integer", "minimum": 0, "maximum": 10 }
+      }
+    },
+    "intentionalDeviations": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["rule", "intent", "evidencePath", "benefit"],
+        "properties": { "rule": { "type": "string" }, "intent": { "type": "string", "minLength": 10 }, "evidencePath": { "type": "string" }, "benefit": { "type": "string", "minLength": 10 } }
+      }
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["passed", "screenshotPaths", "codeFiles", "notes"],
+      "properties": {
+        "passed": { "const": true },
+        "screenshotPaths": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 3 } },
+        "codeFiles": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 3 } },
+        "notes": { "type": "string", "minLength": 12 }
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://denpa.local/schemas/issue.schema.json",
+  "title": "Denpa issue",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["issueNumber", "issueMode", "slug", "publicationMode", "createdAt"],
+  "properties": {
+    "issueNumber": { "type": "string", "pattern": "^(000|[0-9]{3})$" },
+    "issueMode": { "enum": ["formal", "system-test", "editorial-prototype"] },
+    "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "publicationMode": { "const": "private-study" },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "title": { "type": "string" },
+    "theme": { "type": "string" },
+    "proposition": { "type": "string" },
+    "temporalOverrideReason": { "type": "string" },
+    "palette": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary", "secondary"],
+      "properties": {
+        "primary": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "secondary": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+      }
+    },
+    "typography": { "type": "object" },
+    "sourceIds": { "type": "array", "uniqueItems": true, "items": { "type": "string" } }
+  }
+}

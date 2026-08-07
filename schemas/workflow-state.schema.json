@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://denpa.local/schemas/workflow-state.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["issueNumber", "status", "selectedThemeId", "formalAssetIds", "selectedDesignPackageId", "updatedAt", "history"],
+  "properties": {
+    "issueNumber": { "type": "string", "pattern": "^[0-9]{3}$" },
+    "status": { "enum": ["awaiting-theme-confirmation", "preparing-materials", "awaiting-material-confirmation", "preparing-design-research", "awaiting-art-direction-confirmation", "preparing-prototype", "awaiting-prototype-confirmation", "approved-for-layout"] },
+    "selectedThemeId": { "type": ["string", "null"] },
+    "formalAssetIds": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+    "selectedDesignPackageId": { "type": ["string", "null"] },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["stage", "changedAt", "receiptDigest"],
+        "properties": {
+            "stage": { "enum": ["theme", "materials", "art-direction", "prototype"] },
+          "changedAt": { "type": "string", "format": "date-time" },
+          "receiptDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+        }
+      }
+    }
+  }
+}

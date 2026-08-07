@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://denpa.local/schemas/aesthetic-audit.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["issueNumber", "generatedAt", "automated", "scores", "total", "status", "rounds"],
+  "properties": {
+    "issueNumber": { "type": "string" }, "generatedAt": { "type": "string", "format": "date-time" },
+    "automated": { "type": "object" }, "scores": { "type": "object" }, "total": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "status": { "enum": ["pass", "fail"] }, "rounds": { "type": "integer", "minimum": 2 },
+    "intentionalDeviations": { "type": "array" }
+  }
+}

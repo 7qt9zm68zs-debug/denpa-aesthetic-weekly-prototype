@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://denpa.local/schemas/reference-board.schema.json",
+  "title": "Reference board",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["issueNumber", "generatedAt", "references", "selectionPrinciple"],
+  "properties": {
+    "issueNumber": { "type": "string", "pattern": "^(000|[0-9]{3})$" },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "references": {
+      "type": "array",
+      "minItems": 3, "maxItems": 5, "items": { "$ref": "https://denpa.local/schemas/design-reference.schema.json" }
+    },
+    "selectionPrinciple": { "type": "string", "minLength": 20 },
+    "forbiddenCopying": { "type": "array", "items": { "type": "string" } }
+  }
+}

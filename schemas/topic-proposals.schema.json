@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://denpa.local/schemas/topic-proposals.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["issueNumber", "status", "proposals"],
+  "properties": {
+    "issueNumber": { "type": "string", "pattern": "^[0-9]{3}$" },
+    "status": { "const": "awaiting-theme-confirmation" },
+    "proposals": {
+      "type": "array", "minItems": 3, "maxItems": 3,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "routeId", "candidateWorkIds", "previewAssetIds", "commonMechanism", "differentManifestations", "boundary", "evidenceIds", "risks", "continuationRoutes", "publicTitle", "editorialDescription"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "routeId": { "enum": ["route-a", "route-b", "route-c"] },
+          "candidateWorkIds": { "type": "array", "minItems": 4, "maxItems": 6, "uniqueItems": true, "items": { "type": "string" } },
+          "previewAssetIds": { "type": "array", "minItems": 4, "maxItems": 12, "uniqueItems": true, "items": { "type": "string" } },
+          "commonMechanism": { "type": "string", "minLength": 16 },
+          "differentManifestations": { "type": "array", "minItems": 3, "items": { "type": "string", "minLength": 12 } },
+          "boundary": { "type": "string", "minLength": 16 },
+          "evidenceIds": { "type": "array", "minItems": 3, "uniqueItems": true, "items": { "type": "string" } },
+          "risks": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 8 } },
+          "continuationRoutes": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 8 } },
+          "publicTitle": { "type": "string", "minLength": 4 },
+          "editorialDescription": { "type": "string", "minLength": 15 }
+        }
+      }
+    }
+  }
+}

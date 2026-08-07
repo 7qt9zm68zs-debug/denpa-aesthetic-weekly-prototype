@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://denpa.local/schemas/asset-manifest.schema.json",
+  "title": "Denpa canonical Asset manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["issueNumber", "generatedAt", "assets"],
+  "properties": {
+    "issueNumber": { "type": "string", "pattern": "^(000|[0-9]{3})$" },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "workId", "localPath", "originalUrl", "sourcePage", "creator", "workTitle", "year", "mediaType", "captureMethod", "capturedAt", "sha256", "perceptualHash"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "workId": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "status": { "enum": ["candidate", "formal", "rejected"] },
+          "localPath": { "type": "string", "minLength": 3 },
+          "webPath": { "type": "string" },
+          "thumbnailPath": { "type": "string" },
+          "originalUrl": { "type": "string", "format": "uri" },
+          "sourcePage": { "type": "string", "format": "uri" },
+          "creator": { "type": "string", "minLength": 2 },
+          "workTitle": { "type": "string", "minLength": 2 },
+          "year": { "oneOf": [{ "type": "integer", "maximum": 2100 }, { "const": "n/a" }] },
+          "mediaType": { "enum": ["image/jpeg", "image/png", "image/webp", "image/svg+xml", "image/gif", "image/avif"] },
+          "role": { "enum": ["hero", "detail", "sequence", "comparison", "evidence", "context"] },
+          "sourceId": { "type": "string" },
+          "sourceDomain": { "type": "string" },
+          "sourcePagePath": { "type": "string" },
+          "alt": { "type": "string", "minLength": 5 },
+          "width": { "type": "integer", "minimum": 1 },
+          "height": { "type": "integer", "minimum": 1 },
+          "aspectRatio": { "type": "number", "exclusiveMinimum": 0 },
+          "processedWidth": { "type": "integer", "minimum": 1 },
+          "processedHeight": { "type": "integer", "minimum": 1 },
+          "captureMethod": { "type": "string", "minLength": 5 },
+          "captureKind": { "enum": ["image-download", "image-element", "video-frame", "page-evidence"] },
+          "sourceMediaUrl": { "type": "string", "format": "uri", "pattern": "^https?://" },
+          "frameTimeSeconds": { "type": "number", "minimum": 0 },
+          "capturedAt": { "type": "string", "format": "date-time" },
+          "licenseStatus": { "type": "string" },
+          "publicationPermission": { "enum": ["private-study-only", "public", "link-only", "not-permitted", "pending"] },
+          "attribution": { "type": "string" },
+          "cropNotes": { "type": "string" },
+          "usedInSections": { "type": "array", "items": { "type": "string" } },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "perceptualHash": { "type": "string", "pattern": "^[a-f0-9]{16}$" },
+          "sourceImageSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "sourceAssetId": { "type": "string", "minLength": 3 },
+          "discoveryRoute": { "type": "string", "pattern": "^route-[abc]$" },
+          "selectionRationale": { "type": "string", "minLength": 10 },
+          "evidenceIds": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
+          "dedupe": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["exactDuplicate", "nearDuplicate", "checkedAt"],
+            "properties": { "exactDuplicate": { "type": "boolean" }, "nearDuplicate": { "type": "boolean" }, "checkedAt": { "type": "string", "format": "date-time" } }
+          }
+        },
+        "allOf": [{
+          "if": { "required": ["status"], "properties": { "status": { "const": "formal" } } },
+          "then": { "required": ["role", "alt", "width", "height", "aspectRatio", "licenseStatus", "publicationPermission", "attribution", "cropNotes", "usedInSections", "sourceImageSha256", "sourceAssetId", "discoveryRoute", "selectionRationale", "evidenceIds", "dedupe", "captureKind", "sourceMediaUrl"], "properties": { "captureKind": { "not": { "const": "page-evidence" } } } }
+        }, {
+          "if": { "required": ["captureKind"], "properties": { "captureKind": { "const": "video-frame" } } },
+          "then": { "required": ["frameTimeSeconds"] }
+        }]
+      }
+    }
+  }
+}

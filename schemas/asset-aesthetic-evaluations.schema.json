@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object", "additionalProperties": false,
+  "required": ["issueNumber", "evaluations"],
+  "properties": { "issueNumber": { "type": "string" }, "evaluations": { "type": "array", "minItems": 20, "items": { "$ref": "https://denpa.local/schemas/aesthetic-evaluation.schema.json" } } }
+}

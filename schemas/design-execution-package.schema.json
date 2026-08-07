@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://denpa.local/schemas/design-execution-package.schema.json",
+  "type": "object", "additionalProperties": false,
+  "required": ["issueNumber", "designPackageId", "selectedMechanisms", "themeFit", "assetStrategy", "desktopDirection", "mobileDirection", "referenceDifferences", "prototype"],
+  "properties": {
+    "issueNumber": { "type": "string", "pattern": "^[0-9]{3}$" }, "designPackageId": { "type": "string" },
+    "selectedMechanisms": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 3 } }, "themeFit": { "type": "string", "minLength": 16 }, "assetStrategy": { "type": "string", "minLength": 16 }, "desktopDirection": { "type": "string", "minLength": 12 }, "mobileDirection": { "type": "string", "minLength": 12 }, "referenceDifferences": { "type": "array", "minItems": 3, "items": { "type": "string", "minLength": 8 } },
+    "prototype": { "type": "object", "additionalProperties": false, "required": ["entryPath", "desktopScreenshot", "mobileScreenshot", "assetIds", "codeFiles"], "properties": { "entryPath": { "type": "string", "minLength": 3 }, "desktopScreenshot": { "type": "string", "minLength": 3 }, "mobileScreenshot": { "type": "string", "minLength": 3 }, "assetIds": { "type": "array", "minItems": 4, "maxItems": 6, "uniqueItems": true, "items": { "type": "string" } }, "codeFiles": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 3 } } } }
+  }
+}

@@ -1,0 +1,10 @@
+.cover-title{font-size:180px;line-height:.72;display:grid;text-transform:uppercase;align-self:center}
+.cover-title span:nth-child(2){justify-self:end}
+.cover-title span:nth-child(3){margin-left:10vw}
+.cover-foot h1{font-size:38px;line-height:1}
+.prologue h2{font-size:84px}
+.prologue-body,.case-lede{font-family:"Times New Roman","Noto Serif SC","SimSun",serif;font-size:25px;line-height:1.6}
+.case h3{margin:18px 0 30px}
+.case-copy>p:not(.case-index),.interactive-copy>p:not(.case-index),.spatial-copy>p:not(.case-index){margin-top:18px}
+.visual-principle blockquote{font-family:"Times New Roman","Noto Serif SC","SimSun",serif;font-size:92px;line-height:1.12;max-width:12ch}
+.colophon h2{font-family:"Times New Roman","Noto Serif SC","SimSun",serif;font-size:58px;line-height:1.1}

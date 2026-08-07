@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object", "additionalProperties": false,
+  "required": ["issueNumber", "problems", "createdAt"],
+  "properties": {
+    "issueNumber": { "type": "string" }, "createdAt": { "type": "string", "format": "date-time" },
+    "problems": { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": ["problemId", "location", "evidence", "cause", "requiredChange", "affectedAssets", "expectedResult", "priority"], "properties": { "problemId": { "type": "string" }, "location": { "type": "string" }, "evidence": { "type": "string", "minLength": 10 }, "cause": { "type": "string", "minLength": 10 }, "requiredChange": { "type": "string", "minLength": 10 }, "affectedAssets": { "type": "array", "items": { "type": "string" } }, "expectedResult": { "type": "string", "minLength": 10 }, "priority": { "enum": ["high", "medium", "low"] } } } }
+  }
+}

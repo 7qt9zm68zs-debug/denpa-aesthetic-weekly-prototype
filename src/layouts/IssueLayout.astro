@@ -1,0 +1,20 @@
+---
+const { issue, artDirection } = Astro.props;
+const style = `--ink:${issue.palette.primary};--paper:${issue.palette.secondary};`;
+---
+<!doctype html>
+<html lang="zh-CN" style={style}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={`${issue.title} · ${issue.theme}`} />
+    <title>{issue.title} / {issue.theme}</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2311231D'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23B9F0D1'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-design-package-id={artDirection?.designPackageId} data-prototype-entry={artDirection?.prototypeEntry}>
+    <a class="skip-link" href="#publication" data-copy-id="skip-link">跳到刊物正文</a>
+    <main id="publication"><slot /></main>
+    <script src="/motion.js" defer></script>
+  </body>
+</html>

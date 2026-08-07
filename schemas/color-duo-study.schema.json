@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object", "additionalProperties": false,
+  "required": ["issueNumber", "duos"],
+  "properties": {
+    "issueNumber": { "type": "string" },
+    "duos": { "type": "array", "minItems": 3, "maxItems": 3, "items": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "baseColorA", "baseColorB", "sourceEvidence", "primaryRole", "secondaryRole", "valueRelationship", "contrastResults", "imageInteraction", "desktopBehavior", "mobileBehavior", "grayscaleBehavior", "risks", "samplePages", "score", "imageCompatibility", "hierarchyScore", "readabilityScore", "spatialScore", "decision"],
+      "properties": {
+        "id": { "type": "string" }, "baseColorA": { "type": "string" }, "baseColorB": { "type": "string" }, "sourceEvidence": { "type": "array", "minItems": 2, "items": { "type": "string" } }, "themeEvidence": { "type": "string", "minLength": 12 },
+        "primaryRole": { "type": "string", "minLength": 5 }, "secondaryRole": { "type": "string", "minLength": 5 }, "semanticUsage": { "type": "object" }, "areaStrategy": { "type": "string" }, "valueRelationship": { "type": "string", "minLength": 15 }, "contrastResults": { "type": "object" }, "imageInteraction": { "type": "string", "minLength": 15 }, "desktopBehavior": { "type": "string", "minLength": 10 }, "mobileBehavior": { "type": "string", "minLength": 10 }, "grayscaleBehavior": { "type": "string", "minLength": 10 }, "risks": { "type": "array", "items": { "type": "string" } },
+        "samplePages": { "type": "object", "additionalProperties": false, "required": ["entry", "dense", "excerpt", "dialogue", "mobile"], "properties": { "entry": { "type": "string" }, "dense": { "type": "string" }, "excerpt": { "type": "string" }, "dialogue": { "type": "string" }, "mobile": { "type": "string" } } },
+        "score": { "type": "integer", "minimum": 0, "maximum": 100 }, "imageCompatibility": { "type": "integer", "minimum": 0, "maximum": 5 }, "hierarchyScore": { "type": "integer", "minimum": 0, "maximum": 5 }, "readabilityScore": { "type": "integer", "minimum": 0, "maximum": 5 }, "spatialScore": { "type": "integer", "minimum": 0, "maximum": 5 }, "decision": { "enum": ["pass", "revise", "reject"] }
+      }
+    }}
+  }
+}

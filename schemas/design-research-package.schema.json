@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://denpa.local/schemas/design-research-package.schema.json",
+  "type": "object", "additionalProperties": false,
+  "required": ["issueNumber", "generatedAt", "packages"],
+  "properties": {
+    "issueNumber": { "type": "string", "pattern": "^[0-9]{3}$" }, "generatedAt": { "type": "string", "format": "date-time" },
+    "packages": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "object", "additionalProperties": false, "required": ["id", "name", "reference", "observedFacts", "mechanisms", "nonCopyBoundaries", "structureProposal"], "properties": {
+      "id": { "type": "string", "pattern": "^[a-z0-9-]+$" }, "name": { "type": "string", "minLength": 2 },
+      "reference": { "type": "object", "additionalProperties": false, "required": ["originalSiteUrl", "desktopScreenshot", "mobileScreenshot", "accessedAt"], "properties": { "originalSiteUrl": { "type": "string", "format": "uri" }, "desktopScreenshot": { "type": "string", "minLength": 3 }, "mobileScreenshot": { "type": "string", "minLength": 3 }, "accessedAt": { "type": "string", "format": "date-time" } } },
+      "observedFacts": { "type": "array", "minItems": 3, "items": { "type": "string", "minLength": 12 } },
+      "mechanisms": { "type": "array", "minItems": 2, "items": { "type": "object", "additionalProperties": false, "required": ["name", "pageLocation", "observedFact", "transferableInference", "evidenceScreenshot", "decision"], "properties": { "name": { "type": "string" }, "pageLocation": { "type": "string", "minLength": 3 }, "observedFact": { "type": "string", "minLength": 12 }, "transferableInference": { "type": "string", "minLength": 12 }, "evidenceScreenshot": { "type": "string", "minLength": 3 }, "decision": { "enum": ["adopt", "reject"] } } } },
+      "nonCopyBoundaries": { "type": "array", "minItems": 3, "items": { "type": "string", "minLength": 8 } },
+      "structureProposal": { "type": "object", "additionalProperties": false, "required": ["signature", "summary", "desktopDirection", "mobileDirection"], "properties": { "signature": { "type": "string", "minLength": 12 }, "summary": { "type": "string", "minLength": 16 }, "desktopDirection": { "type": "string", "minLength": 12 }, "mobileDirection": { "type": "string", "minLength": 12 } } }
+    } } }
+  }
+}

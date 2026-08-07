@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://denpa.local/schemas/workflow-common.schema.json",
+  "definitions": {
+    "confirmationMode": { "enum": ["full", "amendment"] },
+    "changeScope": { "enum": ["theme", "art-direction"] },
+    "confirmation": {
+      "type": "object",
+      "required": ["confirmationMode", "changeScope", "baseReceiptDigest", "addedIds", "removedIds", "effectiveSelectionDigest"],
+      "properties": {
+        "confirmationMode": { "$ref": "#/definitions/confirmationMode" },
+        "changeScope": { "$ref": "#/definitions/changeScope" },
+        "baseReceiptDigest": { "type": ["string", "null"] },
+        "addedIds": { "type": "array", "items": { "type": "string" } },
+        "removedIds": { "type": "array", "items": { "type": "string" } },
+        "effectiveSelectionDigest": { "type": "string", "minLength": 16 }
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "issueNumber", "stage", "confirmationNumber", "artifactDigest", "responseText", "selections", "previousReceiptDigest", "createdAt", "receiptDigest", "recordCheck", "confirmationMode", "changeScope", "baseReceiptDigest", "addedIds", "removedIds", "effectiveSelectionDigest"],
+  "properties": {
+    "version": { "const": 3 },
+    "issueNumber": { "type": "string", "pattern": "^[0-9]{3}$" },
+    "stage": { "enum": ["theme", "materials", "art-direction", "prototype"] },
+    "confirmationNumber": { "type": "string", "pattern": "^[A-Z0-9]{6}$" },
+    "artifactDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "responseText": { "type": "string", "minLength": 1 },
+    "selections": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["themeId", "designPackageId", "materialReview", "prototypeReview"],
+      "properties": {
+        "themeId": { "type": ["string", "null"] },
+        "designPackageId": { "type": ["string", "null"] },
+        "materialReview": { "type": ["string", "null"] },
+        "prototypeReview": { "type": ["string", "null"] }
+      }
+    },
+    "previousReceiptDigest": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "receiptDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "recordCheck": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "confirmationMode": { "enum": ["full", "amendment"] },
+    "changeScope": { "enum": ["theme", "materials", "art-direction", "prototype"] },
+    "baseReceiptDigest": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+    "addedIds": { "type": "array", "items": { "type": "string" } },
+    "removedIds": { "type": "array", "items": { "type": "string" } },
+    "effectiveSelectionDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  }
+}

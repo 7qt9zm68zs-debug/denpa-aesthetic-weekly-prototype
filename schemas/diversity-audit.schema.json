@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://denpa.local/schemas/diversity-audit.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["issueNumber", "periods", "regions", "fields", "mainstreamCount", "independentCount", "familiarFields", "unfamiliarFields", "counterInertiaCaseId", "openExplorationCaseId", "differenceFromRecent", "styleConcentration", "passed"],
+  "properties": {
+    "issueNumber": { "type": "string" },
+    "periods": { "type": "array", "minItems": 3, "uniqueItems": true, "items": { "type": "string" } },
+    "regions": { "type": "array", "minItems": 3, "uniqueItems": true, "items": { "type": "string" } },
+    "fields": { "type": "array", "minItems": 5, "uniqueItems": true, "items": { "type": "string" } },
+    "mainstreamCount": { "type": "integer", "minimum": 0 },
+    "independentCount": { "type": "integer", "minimum": 1 },
+    "familiarFields": { "type": "array", "items": { "type": "string" } },
+    "unfamiliarFields": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+    "counterInertiaCaseId": { "type": "string", "minLength": 2 },
+    "openExplorationCaseId": { "type": "string", "minLength": 2 },
+    "differenceFromRecent": { "type": "string", "minLength": 10 },
+    "styleConcentration": { "enum": ["balanced", "warning", "failed"] },
+    "passed": { "type": "boolean" },
+    "reason": { "type": "string" }
+  }
+}

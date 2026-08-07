@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object", "additionalProperties": false,
+  "required": ["evaluationProfile", "targetId", "targetType", "qualityQuestions", "hardGateResults", "decision", "evaluatedAt", "reviewerRunId", "reviewerContext"],
+  "properties": {
+    "evaluationProfile": { "const": "asset-selection" }, "targetId": { "type": "string" }, "targetType": { "type": "string" },
+    "qualityQuestions": { "type": "object", "additionalProperties": false, "required": ["realAndInspectable", "wholeWorkCoheres", "formalHighlight", "highlightIntegrated"], "properties": { "realAndInspectable": { "type": "boolean" }, "wholeWorkCoheres": { "type": "boolean" }, "formalHighlight": { "type": "boolean" }, "highlightIntegrated": { "type": "boolean" } } },
+    "hardGateResults": { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": ["gate", "status", "evidenceIds"], "properties": { "gate": { "type": "string", "minLength": 3 }, "status": { "enum": ["pass", "fail", "not-applicable"] }, "evidenceIds": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } }, "note": { "type": "string" } } } },
+    "decision": { "enum": ["pass", "revise", "reject"] }, "reviewerRunId": { "type": "string", "minLength": 3 }, "reviewerContext": { "type": "string", "minLength": 3 }, "evaluatedAt": { "type": "string", "format": "date-time" }, "notes": { "type": "string" }
+  }
+}

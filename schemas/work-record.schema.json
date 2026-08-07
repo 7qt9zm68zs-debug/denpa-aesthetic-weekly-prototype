@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://denpa.local/schemas/work-record.schema.json",
+  "title": "Denpa canonical Work record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "creator", "year", "timeBand", "field", "originalSource", "opened", "visualSeen", "status", "discoveryRoute", "evidenceIds"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "title": { "type": "string", "minLength": 2 },
+    "creator": { "type": "string", "minLength": 2 },
+    "year": { "oneOf": [{ "type": "integer" }, { "const": "n/a" }] },
+    "timeBand": { "enum": ["recent", "contemporary", "historical"] },
+    "field": { "type": "string", "minLength": 2 },
+    "region": { "type": "string" },
+    "originalSource": { "type": "string", "format": "uri" },
+    "officialProjectStatementUrl": { "type": "string", "format": "uri" },
+    "opened": { "type": "boolean" },
+    "visualSeen": { "type": "boolean" },
+    "status": { "enum": ["lead", "verified", "candidate", "formal", "rejected"] },
+    "discoveryRoute": { "type": "string", "pattern": "^route-[abc]$" },
+    "evidenceIds": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
+    "visibleThemeMechanism": { "type": "string", "minLength": 10 },
+    "editorialContribution": { "type": "string", "minLength": 10 },
+    "qualityReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["realAndInspectable", "wholeWorkCoheres", "formalHighlight", "highlightIntegrated", "reviewerRunId", "reviewerContext"],
+      "properties": {
+        "realAndInspectable": { "type": "boolean" },
+        "wholeWorkCoheres": { "type": "boolean" },
+        "formalHighlight": { "type": "boolean" },
+        "highlightIntegrated": { "type": "boolean" },
+        "reviewerRunId": { "type": "string", "minLength": 3 },
+        "reviewerContext": { "type": "string", "minLength": 3 },
+        "notes": { "type": "string" }
+      }
+    },
+    "stopReason": { "enum": ["insufficient_evidence", "insufficient_material", "duplicate", "low_quality", "unverifiable"] },
+    "rejectionReason": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "formal" } } },
+      "then": { "required": ["visibleThemeMechanism", "editorialContribution", "qualityReview"] }
+    }
+  ]
+}

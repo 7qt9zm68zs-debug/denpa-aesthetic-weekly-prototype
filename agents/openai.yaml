@@ -1,0 +1,4 @@
+interface:
+  display_name: "Denpa Aesthetic Weekly"
+  short_description: "Build verified local editorial web issues"
+  default_prompt: "Create one local Denpa aesthetic weekly issue with verified visual sources, image-led art direction, responsive layout, and desktop/mobile visual QA. Stop at a local-only handoff."

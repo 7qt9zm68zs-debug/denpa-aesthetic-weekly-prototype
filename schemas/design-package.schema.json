@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://denpa.local/schemas/design-package.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["issueNumber", "generatedAt", "frontendQuestion", "sharedPrototypeAssetIds", "packages"],
+  "properties": {
+    "issueNumber": { "type": "string", "pattern": "^[0-9]{3}$" },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "frontendQuestion": { "type": "string", "minLength": 20 },
+    "sharedPrototypeAssetIds": { "type": "array", "minItems": 3, "maxItems": 5, "uniqueItems": true, "items": { "type": "string" } },
+    "packages": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "onePageLove", "observedFacts", "technicalInferences", "mechanisms", "coreInteractionMechanismIds", "nonCopyBoundaries", "prototype", "typography", "colors", "spacing", "mainLayout", "desktopDirection", "mobileDirection", "titleTreatment", "motion", "originalityChanges", "performanceRisks", "mobileRisks"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "name": { "type": "string", "minLength": 2 },
+          "onePageLove": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["caseTitle", "listingUrl", "originalSiteUrl", "accessStatus", "accessedAt", "desktopScreenshot", "mobileScreenshot"],
+            "properties": {
+              "caseTitle": { "type": "string", "minLength": 2 },
+              "listingUrl": { "type": "string", "format": "uri" },
+              "originalSiteUrl": { "type": "string", "format": "uri" },
+              "accessStatus": { "enum": ["available", "partial", "unavailable"] },
+              "accessedAt": { "type": "string", "format": "date-time" },
+              "desktopScreenshot": { "type": "string", "minLength": 3 },
+              "mobileScreenshot": { "type": "string", "minLength": 3 }
+            }
+          },
+          "observedFacts": { "type": "array", "minItems": 3, "items": { "type": "string", "minLength": 12 } },
+          "technicalInferences": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 12 } },
+          "mechanisms": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "name", "pageLocation", "observedFact", "technicalInference", "evidenceScreenshot", "decision", "reason", "prototypeCodeFiles", "mechanismTest"],
+              "properties": {
+                "id": { "type": "string" },
+                "name": { "type": "string", "minLength": 2 },
+                "pageLocation": { "type": "string", "minLength": 4 },
+                "observedFact": { "type": "string", "minLength": 12 },
+                "technicalInference": { "type": "string", "minLength": 12 },
+                "evidenceScreenshot": { "type": "string", "minLength": 3 },
+                "decision": { "enum": ["adopt", "reject"] },
+                "reason": { "type": "string", "minLength": 12 },
+                "prototypeCodeFiles": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 3 } },
+                "mechanismTest": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["required", "status", "entryPath", "evidencePath"],
+                  "properties": {
+                    "required": { "type": "boolean" },
+                    "status": { "enum": ["not-required", "pass", "fail"] },
+                    "entryPath": { "type": ["string", "null"] },
+                    "evidencePath": { "type": ["string", "null"] }
+                  }
+                }
+              }
+            }
+          },
+          "coreInteractionMechanismIds": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+          "nonCopyBoundaries": { "type": "array", "minItems": 4, "items": { "type": "string", "minLength": 8 } },
+          "prototype": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["entryPath", "desktopScreenshot", "mobileScreenshot", "assetIds", "codeFiles", "structureSignature", "themeExpression", "mobileRecomposition", "reducedMotion", "staticFirstFrame", "accessibilityNotes"],
+            "properties": {
+              "entryPath": { "type": "string", "minLength": 3 },
+              "desktopScreenshot": { "type": "string", "minLength": 3 },
+              "mobileScreenshot": { "type": "string", "minLength": 3 },
+              "assetIds": { "type": "array", "minItems": 3, "maxItems": 5, "uniqueItems": true, "items": { "type": "string" } },
+              "codeFiles": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 3 } },
+              "structureSignature": { "type": "string", "minLength": 12 },
+              "themeExpression": { "type": "string", "minLength": 12 },
+              "mobileRecomposition": { "type": "string", "minLength": 12 },
+              "reducedMotion": { "type": "string", "minLength": 12 },
+              "staticFirstFrame": { "type": "string", "minLength": 12 },
+              "accessibilityNotes": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 8 } }
+            }
+          },
+          "typography": { "type": "string", "minLength": 12 },
+          "colors": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" } },
+          "spacing": { "type": "string", "minLength": 12 },
+          "mainLayout": { "type": "string", "minLength": 12 },
+          "desktopDirection": { "type": "string", "minLength": 12 },
+          "mobileDirection": { "type": "string", "minLength": 12 },
+          "titleTreatment": { "type": "string", "minLength": 12 },
+          "motion": { "type": "string", "minLength": 12 },
+          "originalityChanges": { "type": "array", "minItems": 3, "items": { "type": "string", "minLength": 8 } },
+          "performanceRisks": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 8 } },
+          "mobileRisks": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 8 } }
+        }
+      }
+    }
+  }
+}

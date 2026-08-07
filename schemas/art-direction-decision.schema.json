@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["issueNumber", "selectedDesignPackageId", "userAdjustments", "confirmedAt"],
+  "properties": {
+    "issueNumber": { "type": "string" },
+    "selectedDesignPackageId": { "type": "string" },
+    "userAdjustments": { "type": "array", "items": { "type": "string" } },
+    "confirmedAt": { "type": "string", "format": "date-time" }
+  }
+}

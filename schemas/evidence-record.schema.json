@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://denpa.local/schemas/evidence-record.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["issueNumber", "records"],
+  "properties": {
+    "issueNumber": { "type": "string", "pattern": "^[0-9]{3}$" },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["evidenceId", "workId", "assetId", "sourceUrl", "pageLocation", "observation", "sourceSnapshotPath", "quotedText", "producerRunId", "producerContext", "verification"],
+        "properties": {
+          "evidenceId": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "workId": { "type": "string" },
+          "assetId": { "type": "string" },
+          "sourceUrl": { "type": "string", "format": "uri" },
+          "pageLocation": { "type": "string", "minLength": 3 },
+          "observation": { "type": "string", "minLength": 10 },
+          "sourceSnapshotPath": { "type": "string", "minLength": 3 },
+          "quotedText": { "type": "string", "minLength": 3 },
+          "producerRunId": { "type": "string", "minLength": 3 },
+          "producerContext": { "type": "string", "minLength": 3 },
+          "verification": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["status", "verifierRunId", "verifierContext"],
+            "properties": {
+              "status": { "enum": ["pass", "fail", "pending"] },
+              "verifierRunId": { "type": "string", "minLength": 3 },
+              "verifierContext": { "type": "string", "minLength": 3 },
+              "note": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

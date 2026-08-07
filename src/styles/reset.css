@@ -1,0 +1,7 @@
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body,h1,h2,h3,p,figure,blockquote,ol{margin:0}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,textarea,select{font:inherit}
+body{min-width:320px}

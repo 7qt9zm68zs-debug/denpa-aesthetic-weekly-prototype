@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://denpa.local/schemas/release-manifest.schema.json",
+  "title": "Denpa local issue handoff",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "issueNumber",
+    "slug",
+    "title",
+    "theme",
+    "entryFile",
+    "qaStatus",
+    "publicationStatus",
+    "assetsVerified",
+    "fontLicensesVerified",
+    "publicAssetsReady",
+    "createdAt",
+    "publisherNotes"
+  ],
+  "properties": {
+    "issueNumber": { "type": "string", "pattern": "^(000|[0-9]{3})$" },
+    "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "title": { "type": "string", "minLength": 2 },
+    "theme": { "type": "string", "minLength": 2 },
+    "entryFile": { "const": "index.html" },
+    "qaStatus": { "enum": ["pending", "pass", "fail"] },
+    "publicationStatus": { "const": "local-only" },
+    "assetsVerified": { "type": "boolean" },
+    "fontLicensesVerified": { "type": "boolean" },
+    "publicAssetsReady": { "const": false },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "publisherNotes": { "type": "string", "minLength": 10 }
+  }
+}
